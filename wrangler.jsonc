@@ -1,0 +1,20 @@
+// ui.spimi.me: the component library. A static export served as Workers assets, plus a small
+// worker (worker/index.ts) for likes, stats, visits, the admin flags, hiding components and the MCP server (/mcp).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spimi-ui",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./.next-export",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // everything else is served straight from the edge without running the worker
+    "run_worker_first": ["/api/*", "/mcp", "/mcp/", "/r/*", "/components/*", "/p/*"]
+  },
+  // secrets (wrangler secret put): ADMIN_PASSWORD, SECRET_KEY, DATABASE_URL (Postgres)
+  "routes": [{ "pattern": "ui.spimi.me", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": false
+}

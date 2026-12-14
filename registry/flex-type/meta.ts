@@ -1,0 +1,43 @@
+import type { Meta } from "@/lib/types";
+
+export const meta: Meta = {
+  slug: "flex-type",
+  title: "Flex Type",
+  description:
+    "A variable-font headline where every letter swells in weight and width near the cursor on its own spring, while the line keeps its exact width.",
+  category: "Text",
+  tags: ["variable font", "cursor", "spring", "kinetic type", "zero deps"],
+  dependencies: [],
+  props: [
+    { name: "text", type: "string", default: '"Flex"', description: "The text; \\n starts a new line, each line fits the width on its own." },
+    { name: "as", type: "ElementType", default: '"h2"', description: "Element to render." },
+    { name: "fontFamily", type: "string", default: '"inherit"', description: "CSS font-family of a variable font." },
+    { name: "axes", type: "{ wght?, wdth?, opsz? }", default: "{ wght: [200, 800], wdth: [75, 100], opsz: [12, 96] }", description: "Axis ranges the letters move between; opsz follows the font size, null turns it off." },
+    { name: "radius", type: "number", default: "0.55", description: "Pointer influence radius in em." },
+    { name: "stiffness", type: "number", default: "170", description: "Spring stiffness of each letter." },
+    { name: "damping", type: "number", default: "19", description: "Spring damping of each letter; lower wobbles more." },
+    { name: "stretch", type: "number", default: "1", description: "1: letters near the pointer widen. -1: they condense while the rest widen." },
+    { name: "lean", type: "number", default: "10", description: "Max lean in degrees from pointer velocity." },
+    { name: "fit", type: '"width" | "box" | "none"', default: '"width"', description: "Fit the font size to the width, inside the parent box, or use the CSS font size." },
+    { name: "align", type: '"left" | "center" | "right"', default: '"center"', description: "Alignment when a line is narrower than the box." },
+    { name: "lineHeight", type: "number", default: "0.92", description: "Unitless line height." },
+    { name: "tracking", type: "number", default: "0", description: "Extra letter spacing in em." },
+    { name: "color", type: "string", description: "Text colour (inherits by default)." },
+    { name: "idle", type: "boolean", default: "true", description: "A simulated pointer sweeps a slow weight wave while nobody points." },
+    { name: "pulse", type: "boolean", default: "true", description: "Pressing sends a weight shockwave along the line." },
+    { name: "trigger", type: '"mount" | "in-view"', default: '"mount"', description: "When the intro plays." },
+    { name: "playKey", type: "string | number", description: "Change it to replay the intro." },
+    { name: "stagger", type: "number", default: "60", description: "Delay between letters in the intro, ms." },
+  ],
+  controls: [
+    { prop: "text", label: "Text", type: "text", default: "Variable", maxLength: 24 },
+    { prop: "radius", label: "Reach (em)", type: "number", default: 0.55, min: 0.2, max: 2, step: 0.05 },
+    { prop: "stiffness", label: "Stiffness", type: "number", default: 170, min: 30, max: 600, step: 10 },
+    { prop: "maxWeight", label: "Max weight", type: "number", default: 800, min: 300, max: 800, step: 50 },
+    { prop: "idle", label: "Idle wave", type: "boolean", default: true },
+    { prop: "color", label: "Ink", type: "color", default: "#111113" },
+  ],
+  usage: `<FlexType text="Variable" fontFamily="var(--font-display)" />`,
+  origin: "Made as a kinetic hero headline for a type-led landing page.",
+  preview: { height: 520, theme: "light" },
+};
