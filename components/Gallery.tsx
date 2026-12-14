@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { isNewSinceVisit, useSite } from "@/lib/site";
 import { CATEGORIES } from "@/lib/types";
 import { SPONSORS } from "@/lib/sponsors";
@@ -17,6 +17,23 @@ export function Gallery({ items }: { items: CardItem[] }) {
   // most liked first; the ranking is taken once when the counts arrive so a click never reshuffles the grid
   const [rank, setRank] = useState<Record<string, number> | null>(null);
   if (!rank && site.ready) setRank(site.likes);
+
+  // Cards stay hidden until the final order is known (or the API is slow), so the grid never
+  // reshuffles in view. Layout springs switch on only after that first sort.
+  const [go, setGo] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const goAt = useRef(0);
+  useEffect(() => {
+    if (rank) setGo(true); // eslint-disable-line react-hooks/set-state-in-effect
+    const t = setTimeout(() => setGo(true), 1500);
+    return () => clearTimeout(t);
+  }, [rank]);
+  useEffect(() => {
+    if (!go) return;
+    goAt.current = performance.now();
+    const r = requestAnimationFrame(() => setSettled(true));
+    return () => cancelAnimationFrame(r);
+  }, [go]);
   const visible = useMemo(() => {
     const v = items.filter((i) => !site.flags[i.slug]?.hidden);
     // until the counts arrive the curated order stands
@@ -105,27 +122,68 @@ export function Gallery({ items }: { items: CardItem[] }) {
           </div>
         </LayoutGroup>
       </motion.div>
-      <motion.div className="grid" layout>
+      <motion.div className="grid" layout={settled}>
         <AnimatePresence mode="popLayout">
           {cells.map((c, i) => (
-            <motion.div
-              key={c.key}
-              layout
-              initial={{ opacity: 0, y: 56, scale: 0.94, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-              // start once the card is well inside the screen, not while it peeks in at the bottom edge
-              viewport={{ once: true, amount: 0.3, margin: "0px 0px -14% 0px" }}
-              exit={{ opacity: 0, scale: 0.94, filter: "blur(6px)", transition: { duration: 0.25 } }}
-              transition={{
-                layout: SPRING,
-                default: { duration: 0.85, ease: EASE, delay: (i % 3) * 0.09 + (i < 3 ? 0.45 : 0) },
-              }}
-            >
+            <Reveal key={c.key} index={i} go={go} goAt={goAt} layout={settled}>
               {c.node}
-            </motion.div>
+            </Reveal>
           ))}
         </AnimatePresence>
       </motion.div>
     </section>
+  );
+}
+
+/**
+ * One grid cell. Everything on screen when the grid is ready comes in as one wave (left to right,
+ * row by row); cards further down come in as they scroll in, once ~64px of them shows.
+ */
+function Reveal({
+  index,
+  go,
+  goAt,
+  layout,
+  children,
+}: {
+  index: number;
+  go: boolean;
+  goAt: React.RefObject<number>;
+  layout: boolean;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [delay, setDelay] = useState<number | null>(null);
+  const at = useRef(index);
+  useEffect(() => {
+    at.current = index;
+  }, [index]);
+  // observe only once the grid has its final order, so a card is judged where it actually sits
+  useEffect(() => {
+    if (!go || delay !== null || !ref.current) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const i = at.current;
+        const firstWave = performance.now() - goAt.current < 400;
+        setDelay((i % 3) * 0.08 + (firstWave ? Math.floor(i / 3) * 0.14 + 0.2 : 0));
+      },
+      { rootMargin: "0px 0px -64px 0px" },
+    );
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [go, delay, goAt]);
+  return (
+    <motion.div
+      ref={ref}
+      layout={layout}
+      initial={{ opacity: 0, y: 56, scale: 0.94, filter: "blur(8px)" }}
+      animate={delay !== null ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : undefined}
+      exit={{ opacity: 0, scale: 0.94, filter: "blur(6px)", transition: { duration: 0.25 } }}
+      transition={{ layout: SPRING, default: { duration: 0.85, ease: EASE, delay: delay ?? 0 } }}
+    >
+      {children}
+    </motion.div>
   );
 }
