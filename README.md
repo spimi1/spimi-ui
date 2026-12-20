@@ -21,8 +21,10 @@ Every component is a plain React file. No package to install, you own the code.
 With the shadcn CLI (in a project with `components.json`):
 
 ```sh
-npx shadcn@latest add https://ui.spimi.me/r/glass-type.json
+npx shadcn@latest add @spimi/glass-type
 ```
+
+SPIMI UI is in the [official shadcn registry directory](https://ui.shadcn.com/docs/directory), so `@spimi` works with no extra setup. The full URL works too: `npx shadcn@latest add https://ui.spimi.me/r/glass-type.json`.
 
 Or by hand: open the component on the site, install the dependencies listed under *Manual* and copy the file into `components/spimi/<slug>/`.
 

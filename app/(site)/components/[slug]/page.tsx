@@ -8,7 +8,7 @@ import { Reactions } from "@/components/Reactions";
 import { Tabs } from "@/components/Tabs";
 import { Code, sourceFiles } from "@/lib/code";
 import { sortByOrder } from "@/lib/order";
-import { componentJsonLd, componentTitle, JsonLd, SITE } from "@/lib/seo";
+import { componentJsonLd, componentTitle, JsonLd } from "@/lib/seo";
 import { metas as all } from "@/registry/index.gen";
 
 const metas = sortByOrder(all);
@@ -81,7 +81,7 @@ export default async function ComponentPage({
                 <Code
                   lang="sh"
                   title="terminal"
-                  code={`npx shadcn@latest add ${SITE}/r/${slug}.json`}
+                  code={`npx shadcn@latest add @spimi/${slug}`}
                 />
               ),
             },

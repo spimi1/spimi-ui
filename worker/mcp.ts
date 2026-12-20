@@ -132,7 +132,7 @@ async function callTool(name: string, args: Record<string, unknown>, ctx: Ctx) {
     const item = withSource ? await ctx.registryItem(slug) : null;
     const files = (item?.files ?? []).map((f) => ({ path: f.target ?? f.path, content: f.content ?? "" }));
     const name = pascal(slug);
-    const install = `npx shadcn@latest add ${SITE}/r/${slug}.json`;
+    const install = `npx shadcn@latest add @spimi/${slug}`;
     const importLine = `import { ${name} } from "@/components/spimi/${slug}/${slug}";`;
 
     const parts = [

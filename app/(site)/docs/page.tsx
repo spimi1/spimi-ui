@@ -23,14 +23,20 @@ export default function Docs() {
         <p>
           In a React or Next.js project with a <code>components.json</code> (run{" "}
           <code>npx shadcn@latest init</code> once), add any component by its
-          URL. The CLI copies the files into <code>components/spimi/</code> and
-          installs its dependencies.
+          name. SPIMI UI is listed in the{" "}
+          <a href="https://ui.shadcn.com/docs/directory">official shadcn registry directory</a>, so the{" "}
+          <code>@spimi</code> namespace works with no extra setup. The CLI copies
+          the files into <code>components/spimi/</code> and installs their dependencies.
         </p>
         <Code
           lang="sh"
           title="terminal"
-          code={`npx shadcn@latest add https://ui.spimi.me/r/emerge.json`}
+          code={`npx shadcn@latest add @spimi/emerge`}
         />
+        <p>
+          The full URL works as well, for example in an older CLI:{" "}
+          <code>npx shadcn@latest add https://ui.spimi.me/r/emerge.json</code>.
+        </p>
         <h2>By hand</h2>
         <p>
           Open a component, install the dependencies listed under Manual, and
