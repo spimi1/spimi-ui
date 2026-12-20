@@ -27,8 +27,10 @@ export default function Demo(props: Partial<ChatThreadProps>) {
   }, [run, props.typingTime]);
 
   return (
-    <div style={{ position: "absolute", inset: 0, overflow: "auto", background: "#efede6", color: "#141414", padding: "clamp(150px, 20vh, 190px) clamp(16px, 5vw, 56px) 80px" }}>
-      <ChatThread key={run} {...DEFAULTS} {...props} items={ITEMS} trigger="mount" style={{ maxWidth: 640, margin: "0 auto" }} />
+    <div style={{ position: "absolute", inset: 0, overflow: "auto", background: "#efede6", color: "#141414", containerType: "size" }}>
+      <div style={{ padding: "clamp(24px, 20cqh, 190px) clamp(16px, 5cqw, 56px) 80px" }}>
+        <ChatThread key={run} {...DEFAULTS} {...props} items={ITEMS} trigger="mount" style={{ maxWidth: 640, margin: "0 auto" }} />
+      </div>
     </div>
   );
 }

@@ -41,14 +41,14 @@ export default function Demo({ word = "out loud.", ...props }: Props) {
         padding: 24,
         background: "#efede6",
         color: "#141414",
-        fontSize: "clamp(34px, 5.4vw, 76px)",
+        containerType: "size",
         fontWeight: 600,
         letterSpacing: "-0.045em",
         lineHeight: 1.05,
         textAlign: "center",
       }}
     >
-      <p style={{ margin: 0, maxWidth: "min(760px, 88%)", textWrap: "balance" }}>
+      <p style={{ margin: 0, maxWidth: "min(760px, 88%)", textWrap: "balance", fontSize: "clamp(24px, calc(5.4cqw + 8px), 76px)" }}>
         Say the important part <ScribbleMark {...DEFAULTS} {...props} trigger={on}>{word}</ScribbleMark>
       </p>
     </div>
